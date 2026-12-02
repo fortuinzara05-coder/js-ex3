@@ -1,95 +1,64 @@
-// TODO: Create a multiline string using template literals
-let myName = "Zara";
-let myAge = 19;
-let myCity = "Cape Town";
+// TODO: Create a global variable called globalCount
+let globalCount = 0;
 
-let multilineString = `Hello, my name is ${myName}
-I am ${myAge} years old
-I live in ${myCity}
-I love learning coding languages such as python and html`;
-
-console.log("--- Multiline String with Template Literals ---");
-console.log(multilineString);
-
-// TODO: Create a function that uses template literals for HTML generation
-function generateProfileCard(name, age, city, favouriteColour) {
-  return `
-    <div class="profile-card">
-      <h2>${name}</h2>
-      <p>Age: ${age}</p>
-      <p>City: ${city}</p>
-      <p>Favourite Colour: ${favouriteColour}</p>
-      <p>${age >= 18 ? "Adult" : "Minor"}</p>
-    </div>
-  `;
+// TODO: Create a function that demonstrates local scope
+function demonstrateLocalScope() {
+  let localCount = 10;
+  console.log("Inside demonstrateLocalScope, localCount:", localCount);
+  console.log("Inside demonstrateLocalScope, globalCount:", globalCount);
 }
 
-console.log("\n--- HTML Generation with Template Literals ---");
-console.log(generateProfileCard("Zara", 19, "Cape Town", "green"));
-console.log(generateProfileCard("Layla", 15, "Johannesburg", "Purple"));
+// TODO: Create a function that tries to modify both variables
+function modifyBothVariables() {
+  globalCount = globalCount + 5;
+  let localCount = 20;
+  localCount = localCount + 5;
+  console.log("Inside modifyBothVariables, localCount:", localCount);
+  console.log("Inside modifyBothVariables, globalCount:", globalCount);
+}
 
-// TODO: Convert regular functions to arrow functions
+// TODO: Create a Student constructor function
+function Student(name, age, place) {
+  this.name = name;
+  this.age = age;
+  this.place = place;
+  this.introduce = function () {
+    return "Hi, my name is " + this.name + ", I am " + this.age +  " years old and I ain " + this.place + ".";
+  };
+}
 
-// Regular function:
-// function add(a, b) { return a + b; }
-// Arrow function version:
-const add = (a, b) => a + b;
+// TODO: Create several student instances
+let student1 = new Student("Zara", 20, "college");
+let student2 = new Student("Layla", 19, "high schoolh");
+let student3 = new Student("Adam", 21, "university");
 
-// Regular function:
-// function greet(name) { return "Hello " + name; }
-// Arrow function version:
-const greet = (name) => `Hello, ${name}! How are you?`;
-
-// Regular function with one parameter, no brackets needed:
-const square = (num) => num * num;
-
-// Arrow function with no parameters:
-const sayHi = () => "Hi there!";
-
-// Arrow function with multiple lines - needs { } and return:
-const checkAge = (age) => {
-  if (age >= 18) {
-    return `${age} - You are an adult`;
-  } else {
-    return `${age} - You are still a minor`;
+// TODO: Create an object literal with nested properties
+let school = {
+  name: "Code Academy",
+  location: "Cape Town",
+  principal: {
+    firstName: "Matthew",
+    lastName: "Brown",
+    age: 37
+  },
+  students: [student1, student2, student3],
+  address: {
+    street: "314 Imam Haron Road",
+    city: "Cape Town",
+    postalCode: "7780"
   }
 };
 
-console.log("\n--- Regular Functions Converted to Arrow Functions ---");
-console.log(`add(5, 3) = ${add(5, 3)}`);
-console.log(greet("Zara"));
-console.log(`square(4) = ${square(4)}`);
-console.log(sayHi());
-console.log(checkAge(19));
-console.log(checkAge(15));
+// Demonstrate code and console output
+console.log("Initial globalCount:", globalCount);
+demonstrateLocalScope();
+modifyBothVariables();
+console.log("Final globalCount:", globalCount);
 
-// TODO: Use arrow functions with array methods
-let numbers = [1, 2, 3, 4, 5, 6];
-let students = [
-  { name: "Zara", age: 19, grade: 12 },
-  { name: "Layla", age: 15, grade: 9 },
-  { name: "Adam", age: 21, grade: college }
-];
+console.log("Student 1:", student1.introduce());
+console.log("Student 2:", student2.introduce());
+console.log("Student 3:", student3.introduce());
 
-console.log("\n--- Arrow Functions with Array Methods ---");
-
-// map - create a new array
-let doubled = numbers.map((num) => num * 2);
-console.log("Original:", numbers);
-console.log("Doubled with map:", doubled);
-
-// filter - keep only what matches
-let evenNumbers = numbers.filter((num) => num % 2 === 0);
-console.log("Even numbers with filter:", evenNumbers);
-
-// forEach - do something for each item
-console.log("Names with forEach:");
-students.forEach((student) => console.log(`- ${student.name} is in grade ${student.grade}`));
-
-// find - find one item
-let foundStudent = students.find((student) => student.name === "Layla");
-console.log("Found with find:", foundStudent);
-
-// reduce - turn array into one value
-let total = numbers.reduce((sum, num) => sum + num, 0);
-console.log(`Total with reduce: ${total}`);
+console.log("School object:", school);
+console.log("School principal:", school.principal.firstName, school.principal.lastName);
+console.log("School address:", school.address.street, school.address.city, school.address.postalCode);
